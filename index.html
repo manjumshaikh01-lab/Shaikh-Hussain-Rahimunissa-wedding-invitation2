@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dawat-E-Nikah ✨ Hussain & Rahimunnisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #f0c060;
+  --deep-gold: #c8860a;
+  --rose: #e8a0b0;
+  --deep-rose: #c05070;
+  --teal: #40c8b0;
+  --navy: #0a0a2e;
+  --purple: #2a0a4e;
+  --cream: #fff8f0;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; background:#000; }
+
+/* ── MAIN STAGE ── */
+#stage {
+  width:100%; height:100vh;
+  background: radial-gradient(ellipse at 50% 0%, #1a0a3e 0%, #0a0520 40%, #000010 100%);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+
+/* ── STARS CANVAS ── */
+#starCanvas { position:absolute; inset:0; z-index:0; }
+
+/* ── MOON ── */
+#moon {
+  position:absolute; top:5%; left:50%; transform:translateX(-50%);
+  z-index:1;
+  animation: moonGlow 4s ease-in-out infinite;
+}
+@keyframes moonGlow {
+  0%,100%{ filter: drop-shadow(0 0 30px rgba(200,180,255,0.5)) drop-shadow(0 0 80px rgba(150,100,255,0.2)); }
+  50%{ filter: drop-shadow(0 0 50px rgba(200,180,255,0.8)) drop-shadow(0 0 120px rgba(150,100,255,0.4)); }
+}
+
+/* ── LANDSCAPE ── */
+#landscape { position:absolute; bottom:0; left:0; right:0; z-index:2; }
+
+/* ── FLOATING PARTICLES ── */
+.petal {
+  position:absolute; z-index:3; pointer-events:none;
+  animation: floatUp linear infinite;
+  opacity:0;
+}
+@keyframes floatUp {
+  0%{ transform:translateY(100vh) rotate(0deg) scale(0.5); opacity:0; }
+  10%{ opacity:1; }
+  90%{ opacity:0.6; }
+  100%{ transform:translateY(-150px) rotate(720deg) scale(1.2); opacity:0; }
+}
+
+/* ── CHARACTERS SCENE ── */
+#characters {
+  position:absolute; bottom:22%; left:50%; transform:translateX(-50%);
+  z-index:10; display:flex; align-items:flex-end; gap:0; width:420px;
+  justify-content:center;
+}
+
+/* ── GROUND GLOW ── */
+#groundGlow {
+  position:absolute; bottom:20%; left:50%; transform:translateX(-50%);
+  width:340px; height:60px; z-index:9;
+  background:radial-gradient(ellipse, rgba(240,192,96,0.25) 0%, transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%,100%{ opacity:0.6; transform:translateX(-50%) scaleX(1); }
+  50%{ opacity:1; transform:translateX(-50%) scaleX(1.15); }
+}
+
+/* Character breathing */
+.groom-body { animation: breatheGroom 3s ease-in-out infinite; transform-origin: 50% 95%; }
+.bride-body  { animation: breatheBride 3.5s ease-in-out infinite; transform-origin: 50% 95%; }
+@keyframes breatheGroom {
+  0%,100%{ transform:scaleY(1) translateY(0); }
+  50%{ transform:scaleY(1.012) translateY(-2px); }
+}
+@keyframes breatheBride {
+  0%,100%{ transform:scaleY(1) translateY(0); }
+  50%{ transform:scaleY(1.015) translateY(-3px); }
+}
+
+/* Head nod */
+.groom-head { animation: nodGroom 6s ease-in-out infinite; transform-origin:50% 100%; }
+.bride-head  { animation: nodBride 5s ease-in-out infinite; transform-origin:50% 100%; }
+@keyframes nodGroom {
+  0%,100%{ transform: rotate(0deg); }
+  20%{ transform: rotate(-3deg); }
+  40%{ transform: rotate(2deg); }
+}
+@keyframes nodBride {
+  0%,100%{ transform: rotate(0deg); }
+  30%{ transform: rotate(3deg); }
+  60%{ transform: rotate(-2deg); }
+}
+
+/* Veil sway */
+.bride-veil { animation: veilSway 4s ease-in-out infinite; transform-origin:10% 0%; }
+@keyframes veilSway {
+  0%,100%{ transform:skewX(0deg); }
+  50%{ transform:skewX(3deg); }
+}
+
+/* Heart beat */
+#heart-svg { animation: heartBeat 1.4s ease-in-out infinite; transform-origin:50% 50%; }
+@keyframes heartBeat {
+  0%,100%{ transform:scale(1); }
+  14%{ transform:scale(1.2); }
+  28%{ transform:scale(1); }
+  42%{ transform:scale(1.15); }
+  56%{ transform:scale(1); }
+}
+
+/* Rings sparkle */
+.ring-sparkle { animation: sparkleRing 2s ease-in-out infinite; }
+@keyframes sparkleRing {
+  0%,100%{ opacity:0.6; transform:scale(1); }
+  50%{ opacity:1; transform:scale(1.08); filter:drop-shadow(0 0 6px gold); }
+}
+
+/* ── INVITATION CARD ── */
+#inviteCard {
+  position:relative; z-index:20;
+  background: linear-gradient(160deg, rgba(255,248,240,0.97) 0%, rgba(255,240,255,0.95) 100%);
+  border-radius:4px; padding:28px 32px 24px;
+  max-width:440px; width:calc(100vw - 28px);
+  box-shadow:
+    0 0 0 2px var(--deep-gold),
+    0 0 0 6px rgba(240,192,96,0.2),
+    0 0 0 8px var(--deep-gold),
+    0 30px 80px rgba(0,0,0,0.7),
+    0 0 60px rgba(240,192,96,0.15);
+  text-align:center;
+  animation: cardFloat 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+@keyframes cardFloat {
+  0%,100%{ transform:translateY(0) rotateX(0deg); }
+  50%{ transform:translateY(-8px) rotateX(1deg); }
+}
+
+/* Corner ornaments */
+.co { position:absolute; width:48px; height:48px; pointer-events:none; z-index:5; }
+.co-tl{ top:-1px; left:-1px; }
+.co-tr{ top:-1px; right:-1px; transform:scaleX(-1); }
+.co-bl{ bottom:-1px; left:-1px; transform:scaleY(-1); }
+.co-br{ bottom:-1px; right:-1px; transform:scale(-1); }
+
+/* Card shimmer overlay */
+#inviteCard::before {
+  content:'';position:absolute;inset:0;border-radius:4px;
+  background:linear-gradient(135deg,rgba(255,255,255,0.25) 0%,transparent 50%,rgba(255,255,255,0.08) 100%);
+  pointer-events:none; z-index:99;
+}
+
+/* Typography */
+.arabic { font-family:'Cinzel',serif; font-size:1.4em; color:#8b0000; letter-spacing:2px; }
+.subtitle { font-family:'Lato',sans-serif; font-size:.7em; color:#999; letter-spacing:4px; text-transform:uppercase; margin-bottom:10px; }
+.names { font-family:'Great Vibes',cursive; font-size:2.6em; color:#1a1a3a; line-height:1.15; }
+.amp { font-family:'Great Vibes',cursive; font-size:2.2em; color:var(--deep-gold); display:block; line-height:1; margin:2px 0; }
+.divider { display:flex; align-items:center; gap:8px; margin:10px 0; }
+.dl { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--deep-gold),transparent); }
+.dd { width:6px;height:6px;background:var(--deep-gold);transform:rotate(45deg);flex-shrink:0; }
+.info { font-family:'Lato',sans-serif; font-size:.78em; color:#555; line-height:1.7; margin:4px 0; }
+.badge {
+  background:linear-gradient(135deg,#8b0000,#5a0000);
+  color:#fff; padding:8px 16px; margin:5px 0; border-radius:2px;
+  font-family:'Lato',sans-serif; font-size:.8em; letter-spacing:.5px;
+  box-shadow:0 4px 12px rgba(139,0,0,0.4);
+}
+.badge strong { display:block; font-size:.7em; letter-spacing:3px; text-transform:uppercase; opacity:.7; margin-bottom:2px; }
+.verse { font-family:'Lato',sans-serif; font-style:italic; color:#888; font-size:.75em; line-height:1.8; margin:6px 0; }
+
+/* ── SLIDES ── */
+.slide-content { display:none; }
+.slide-content.active { display:block; animation:slideIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both; }
+@keyframes slideIn {
+  from{ opacity:0; transform:scale(0.92) translateY(16px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* ── NAVIGATION ── */
+.navbtn {
+  position:fixed; top:50%; transform:translateY(-50%);
+  z-index:50; background:rgba(240,192,96,0.15);
+  border:1px solid rgba(240,192,96,0.4); color:rgba(255,220,150,0.8);
+  width:44px; height:44px; border-radius:50%; cursor:pointer;
+  font-size:22px; display:flex; align-items:center; justify-content:center;
+  transition:all .3s; backdrop-filter:blur(6px); font-family:serif;
+  box-shadow:0 0 20px rgba(240,192,96,0.2);
+}
+.navbtn:hover { background:rgba(240,192,96,0.35); color:#fff; box-shadow:0 0 30px rgba(240,192,96,0.4); transform:translateY(-50%) scale(1.1); }
+#prevBtn{ left:12px; }
+#nextBtn{ right:12px; }
+
+/* ── PROGRESS & DOTS ── */
+#hud { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:50; display:flex; flex-direction:column; align-items:center; gap:8px; }
+#progBar { width:160px; height:2px; background:rgba(255,255,255,0.1); border-radius:2px; overflow:hidden; }
+#progFill { height:100%; background:linear-gradient(90deg,var(--deep-gold),var(--gold)); border-radius:2px; width:0%; transition:width linear; }
+#dots { display:flex; gap:9px; }
+.dot { width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.2);border:1px solid rgba(240,192,96,0.4);cursor:pointer;transition:all .3s; }
+.dot.on { background:var(--gold); box-shadow:0 0 8px var(--gold); transform:scale(1.4); }
+#slideLabel { font-family:'Lato',sans-serif; font-size:.62em; letter-spacing:5px; text-transform:uppercase; color:rgba(240,192,96,0.5); }
+
+/* ── TRANSITION ── */
+#trans { position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse,rgba(20,0,40,0.95),#000);opacity:0;pointer-events:none;transition:opacity .35s; }
+#trans.show { opacity:1; }
+
+/* ── TWO COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+.mini{background:rgba(139,0,0,0.06);border:1px solid rgba(139,0,0,0.18);border-radius:2px;padding:10px 10px;font-family:'Lato',sans-serif;font-size:.75em;color:#444;line-height:1.55;}
+.mini-title{font-family:'Cinzel',serif;font-size:.82em;color:#8b0000;margin-bottom:5px;}
+.welcome{background:rgba(139,0,0,0.04);border:1px solid rgba(139,0,0,0.12);border-radius:2px;padding:12px;margin-top:10px;font-family:'Lato',sans-serif;font-size:.8em;color:#444;line-height:1.75;}
+
+/* Floating items around characters */
+#floatingItems { position:absolute; bottom:18%; left:50%; transform:translateX(-50%); width:500px; height:160px; z-index:8; pointer-events:none; }
+
+/* Sparkles */
+.sparkle { position:absolute; pointer-events:none; z-index:11; animation:sparklePop ease-in-out infinite; }
+@keyframes sparklePop {
+  0%,100%{ opacity:0; transform:scale(0.5) rotate(0deg); }
+  50%{ opacity:1; transform:scale(1.2) rotate(180deg); }
+}
+
+/* Lanterns floating */
+.lantern-float { position:absolute; z-index:6; animation:lanternFloat ease-in-out infinite; }
+@keyframes lanternFloat {
+  0%,100%{ transform:translateY(0) rotate(-3deg); }
+  50%{ transform:translateY(-18px) rotate(3deg); }
+}
+
+/* Fairy lights */
+#fairyLights { position:absolute; top:0; left:0; right:0; height:80px; z-index:5; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- Background star canvas -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- Moon SVG -->
+  <div id="moon">
+    <svg width="100" height="100" viewBox="0 0 100 100">
+      <defs>
+        <radialGradient id="moonGrad" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#fffce8"/>
+          <stop offset="60%" stop-color="#f5e090"/>
+          <stop offset="100%" stop-color="#c8a040"/>
+        </radialGradient>
+        <filter id="moonBlur"><feGaussianBlur stdDeviation="2"/></filter>
+      </defs>
+      <!-- Glow ring -->
+      <circle cx="50" cy="50" r="46" fill="rgba(240,200,80,0.08)" filter="url(#moonBlur)"/>
+      <circle cx="50" cy="50" r="38" fill="rgba(240,200,80,0.1)"/>
+      <!-- Moon body -->
+      <circle cx="50" cy="50" r="32" fill="url(#moonGrad)"/>
+      <!-- Crescent shadow -->
+      <circle cx="62" cy="46" r="26" fill="rgba(30,10,60,0.28)"/>
+      <!-- Craters -->
+      <circle cx="38" cy="58" r="4" fill="rgba(180,150,60,0.3)"/>
+      <circle cx="30" cy="44" r="2.5" fill="rgba(180,150,60,0.25)"/>
+      <circle cx="44" cy="36" r="3" fill="rgba(180,150,60,0.2)"/>
+    </svg>
+  </div>
+
+  <!-- Fairy lights string -->
+  <svg id="fairyLights" viewBox="0 0 800 80" preserveAspectRatio="none">
+    <defs>
+      <radialGradient id="bulbG"><stop offset="0%" stop-color="#fff8c0"/><stop offset="100%" stop-color="#f0a000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- String -->
+    <path d="M-10 20 Q100 40 200 22 Q300 5 400 24 Q500 42 600 20 Q700 5 810 24" fill="none" stroke="rgba(200,160,60,0.4)" stroke-width="1.5"/>
+    <!-- Bulbs -->
+    <g id="bulbs"></g>
+  </svg>
+
+  <!-- SVG Landscape -->
+  <svg id="landscape" viewBox="0 0 800 220" preserveAspectRatio="xMidYMax slice" style="width:100%;height:220px;">
+    <defs>
+      <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a0a3e"/>
+        <stop offset="100%" stop-color="#0a0520"/>
+      </linearGradient>
+      <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1a3a1a"/>
+        <stop offset="100%" stop-color="#0a180a"/>
+      </linearGradient>
+      <radialGradient id="pathGrad" cx="50%" cy="100%">
+        <stop offset="0%" stop-color="#3a2a10"/>
+        <stop offset="100%" stop-color="#1a1008"/>
+      </radialGradient>
+    </defs>
+    <!-- Back hills -->
+    <ellipse cx="160" cy="220" rx="240" ry="90" fill="#12083a"/>
+    <ellipse cx="640" cy="220" rx="220" ry="80" fill="#100830"/>
+    <!-- Trees back left -->
+    <g opacity="0.5">
+      <rect x="60" y="110" width="8" height="60" fill="#1a100a"/>
+      <ellipse cx="64" cy="105" rx="22" ry="28" fill="#0d2010"/>
+      <rect x="100" y="125" width="6" height="45" fill="#1a100a"/>
+      <ellipse cx="103" cy="120" rx="16" ry="20" fill="#0a1a0a"/>
+    </g>
+    <!-- Trees back right -->
+    <g opacity="0.5">
+      <rect x="720" y="115" width="8" height="55" fill="#1a100a"/>
+      <ellipse cx="724" cy="110" rx="22" ry="26" fill="#0d2010"/>
+      <rect x="680" y="128" width="6" height="42" fill="#1a100a"/>
+      <ellipse cx="683" cy="122" rx="16" ry="18" fill="#0a1a0a"/>
+    </g>
+    <!-- Main ground -->
+    <ellipse cx="400" cy="230" rx="500" ry="60" fill="url(#grassGrad)"/>
+    <!-- Path / stage -->
+    <ellipse cx="400" cy="222" rx="160" ry="20" fill="url(#pathGrad)" opacity="0.7"/>
+    <!-- Rose bushes -->
+    <g id="roseBushLeft">
+      <ellipse cx="220" cy="195" rx="45" ry="25" fill="#1a2a10"/>
+      <circle cx="205" cy="187" r="6" fill="#c03050" opacity="0.8"/>
+      <circle cx="220" cy="183" r="7" fill="#e04060" opacity="0.9"/>
+      <circle cx="235" cy="187" r="5.5" fill="#c82848" opacity="0.7"/>
+      <circle cx="212" cy="193" r="4" fill="#ff6080" opacity="0.6"/>
+      <circle cx="228" cy="191" r="4.5" fill="#d03058" opacity="0.75"/>
+    </g>
+    <g id="roseBushRight" transform="translate(360,0)">
+      <ellipse cx="220" cy="195" rx="45" ry="25" fill="#1a2a10"/>
+      <circle cx="205" cy="187" r="6" fill="#c03050" opacity="0.8"/>
+      <circle cx="220" cy="183" r="7" fill="#e04060" opacity="0.9"/>
+      <circle cx="235" cy="187" r="5.5" fill="#c82848" opacity="0.7"/>
+      <circle cx="212" cy="193" r="4" fill="#ff6080" opacity="0.6"/>
+      <circle cx="228" cy="191" r="4.5" fill="#d03058" opacity="0.75"/>
+    </g>
+    <!-- Flower petals on ground -->
+    <ellipse cx="310" cy="215" rx="5" ry="2.5" fill="#ff8090" opacity="0.4" transform="rotate(-20,310,215)"/>
+    <ellipse cx="490" cy="218" rx="4" ry="2" fill="#ffaabb" opacity="0.35" transform="rotate(15,490,218)"/>
+    <ellipse cx="350" cy="220" rx="3.5" ry="1.8" fill="#ff6080" opacity="0.3"/>
+    <ellipse cx="455" cy="216" rx="4" ry="2" fill="#ff8090" opacity="0.38" transform="rotate(-10,455,216)"/>
+  </svg>
+
+  <!-- Ground glow -->
+  <div id="groundGlow"></div>
+
+  <!-- Floating lanterns -->
+  <svg class="lantern-float" style="left:12%;bottom:45%;animation-duration:5s;animation-delay:0s;" width="28" height="52" viewBox="0 0 28 52">
+    <line x1="14" y1="0" x2="14" y2="8" stroke="rgba(240,192,96,0.6)" stroke-width="1.5"/>
+    <rect x="4" y="8" width="20" height="28" rx="4" fill="rgba(255,120,20,0.15)" stroke="rgba(240,192,96,0.7)" stroke-width="1.2"/>
+    <rect x="7" y="11" width="14" height="22" rx="2" fill="rgba(255,180,40,0.2)"/>
+    <line x1="4" y1="18" x2="24" y2="18" stroke="rgba(240,192,96,0.4)" stroke-width=".8"/>
+    <line x1="4" y1="26" x2="24" y2="26" stroke="rgba(240,192,96,0.4)" stroke-width=".8"/>
+    <path d="M7 36 Q14 48 21 36" fill="none" stroke="rgba(240,192,96,0.7)" stroke-width="1.2"/>
+    <ellipse cx="14" cy="22" rx="5" ry="5" fill="rgba(255,200,80,0.3)"/>
+  </svg>
+  <svg class="lantern-float" style="right:14%;bottom:48%;animation-duration:6.5s;animation-delay:1.5s;" width="22" height="42" viewBox="0 0 22 42">
+    <line x1="11" y1="0" x2="11" y2="6" stroke="rgba(240,192,96,0.6)" stroke-width="1.2"/>
+    <rect x="3" y="6" width="16" height="22" rx="3" fill="rgba(255,100,150,0.12)" stroke="rgba(220,80,120,0.6)" stroke-width="1.1"/>
+    <line x1="3" y1="13" x2="19" y2="13" stroke="rgba(220,80,120,0.35)" stroke-width=".7"/>
+    <line x1="3" y1="20" x2="19" y2="20" stroke="rgba(220,80,120,0.35)" stroke-width=".7"/>
+    <path d="M5 28 Q11 38 17 28" fill="none" stroke="rgba(220,80,120,0.6)" stroke-width="1.1"/>
+    <ellipse cx="11" cy="17" rx="4" ry="4" fill="rgba(255,150,180,0.25)"/>
+  </svg>
+
+  <!-- Sparkles around characters -->
+  <div class="sparkle" style="left:28%;bottom:40%;animation-duration:2.1s;animation-delay:0s;">
+    <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0 L9 7 L16 8 L9 9 L8 16 L7 9 L0 8 L7 7Z" fill="gold" opacity="0.8"/></svg>
+  </div>
+  <div class="sparkle" style="right:27%;bottom:48%;animation-duration:1.8s;animation-delay:0.6s;">
+    <svg width="12" height="12" viewBox="0 0 16 16"><path d="M8 0 L9 7 L16 8 L9 9 L8 16 L7 9 L0 8 L7 7Z" fill="#ffccff" opacity="0.9"/></svg>
+  </div>
+  <div class="sparkle" style="left:38%;bottom:55%;animation-duration:2.4s;animation-delay:1.2s;">
+    <svg width="10" height="10" viewBox="0 0 16 16"><path d="M8 0 L9 7 L16 8 L9 9 L8 16 L7 9 L0 8 L7 7Z" fill="#c0f0ff" opacity="0.7"/></svg>
+  </div>
+  <div class="sparkle" style="right:36%;bottom:52%;animation-duration:2.8s;animation-delay:0.4s;">
+    <svg width="14" height="14" viewBox="0 0 16 16"><path d="M8 0 L9 7 L16 8 L9 9 L8 16 L7 9 L0 8 L7 7Z" fill="#ffeeaa" opacity="0.85"/></svg>
+  </div>
+  <div class="sparkle" style="left:24%;bottom:52%;animation-duration:1.6s;animation-delay:0.9s;">
+    <svg width="9" height="9" viewBox="0 0 16 16"><path d="M8 0 L9 7 L16 8 L9 9 L8 16 L7 9 L0 8 L7 7Z" fill="#ffaacc" opacity="0.9"/></svg>
+  </div>
+
+  <!-- Characters + Heart -->
+  <div id="characters">
+    <!-- GROOM SVG CHARACTER -->
+    <svg width="145" height="230" viewBox="0 0 145 230" style="z-index:12; margin-right:-18px;">
+      <defs>
+        <radialGradient id="skinGroom" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#f5d0a8"/>
+          <stop offset="100%" stop-color="#d4956a"/>
+        </radialGradient>
+        <radialGradient id="sherwaGrad" cx="50%" cy="30%">
+          <stop offset="0%" stop-color="#2a1a5e"/>
+          <stop offset="100%" stop-color="#150c30"/>
+        </radialGradient>
+        <radialGradient id="sherwaHighlight" cx="35%" cy="20%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.18)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <linearGradient id="trouser" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1a0a3e"/>
+          <stop offset="100%" stop-color="#0a0520"/>
+        </linearGradient>
+        <filter id="shadow3d"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="rgba(0,0,0,0.5)"/></filter>
+        <filter id="softGlow"><feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="rgba(180,140,255,0.4)"/></filter>
+      </defs>
+
+      <g class="groom-body" filter="url(#shadow3d)">
+        <!-- SHOES -->
+        <ellipse cx="52" cy="225" rx="20" ry="7" fill="#1a1008"/>
+        <ellipse cx="93" cy="225" rx="20" ry="7" fill="#1a1008"/>
+        <ellipse cx="55" cy="222" rx="17" ry="5" fill="#2a1a10"/>
+        <ellipse cx="90" cy="222" rx="17" ry="5" fill="#2a1a10"/>
+
+        <!-- TROUSERS -->
+        <rect x="42" y="168" width="24" height="58" rx="4" fill="url(#trouser)"/>
+        <rect x="78" y="168" width="24" height="58" rx="4" fill="url(#trouser)"/>
+        <!-- Trouser crease highlight -->
+        <line x1="54" y1="172" x2="54" y2="220" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+        <line x1="90" y1="172" x2="90" y2="220" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+
+        <!-- SHERWANI BODY -->
+        <path d="M30 90 Q28 130 32 168 L112 168 Q116 130 114 90 Q96 78 72 76 Q48 78 30 90Z" fill="url(#sherwaGrad)"/>
+        <path d="M30 90 Q28 130 32 168 L112 168 Q116 130 114 90 Q96 78 72 76 Q48 78 30 90Z" fill="url(#sherwaHighlight)"/>
+
+        <!-- Sherwani collar detail -->
+        <path d="M60 82 Q72 88 84 82 L80 105 Q72 110 64 105Z" fill="#3a2a6e" stroke="rgba(240,192,96,0.5)" stroke-width="1"/>
+        <!-- Sherwani gold buttons -->
+        <circle cx="72" cy="108" r="3" fill="var(--gold)" opacity="0.9"/>
+        <circle cx="72" cy="122" r="3" fill="var(--gold)" opacity="0.9"/>
+        <circle cx="72" cy="136" r="3" fill="var(--gold)" opacity="0.9"/>
+        <circle cx="72" cy="150" r="3" fill="var(--gold)" opacity="0.9"/>
+        <!-- Gold trim on collar -->
+        <path d="M60 82 Q72 88 84 82" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0.7"/>
+        <!-- Sherwani embroidery lines -->
+        <path d="M35 110 Q45 108 50 115" fill="none" stroke="rgba(240,192,96,0.35)" stroke-width="1.2"/>
+        <path d="M35 125 Q45 123 48 130" fill="none" stroke="rgba(240,192,96,0.35)" stroke-width="1.2"/>
+        <path d="M109 110 Q99 108 94 115" fill="none" stroke="rgba(240,192,96,0.35)" stroke-width="1.2"/>
+        <path d="M109 125 Q99 123 96 130" fill="none" stroke="rgba(240,192,96,0.35)" stroke-width="1.2"/>
+        <!-- Chest pocket flower -->
+        <circle cx="96" cy="102" r="5" fill="#c82848" opacity="0.85"/>
+        <circle cx="93" cy="99" r="3" fill="#ff6080" opacity="0.7"/>
+        <circle cx="99" cy="99" r="3" fill="#e04060" opacity="0.7"/>
+
+        <!-- ARMS -->
+        <!-- Left arm (toward bride) -->
+        <path d="M30 95 Q10 120 18 148 Q22 155 28 150 Q26 130 40 110Z" fill="url(#sherwaGrad)"/>
+        <!-- Right arm -->
+        <path d="M114 95 Q134 115 128 143 Q124 150 118 147 Q122 128 108 108Z" fill="url(#sherwaGrad)"/>
+        <!-- Hands -->
+        <ellipse cx="20" cy="155" rx="9" ry="7" fill="url(#skinGroom)" transform="rotate(-20,20,155)"/>
+        <ellipse cx="126" cy="150" rx="9" ry="7" fill="url(#skinGroom)" transform="rotate(15,126,150)"/>
+        <!-- Ring on left hand -->
+        <circle cx="14" cy="158" r="3" fill="none" stroke="var(--gold)" stroke-width="2" class="ring-sparkle"/>
+
+        <!-- NECK -->
+        <rect x="64" y="70" width="16" height="18" rx="4" fill="url(#skinGroom)"/>
+
+        <!-- HEAD group -->
+        <g class="groom-head">
+          <!-- TURBAN / SEHRA -->
+          <!-- Turban base -->
+          <ellipse cx="72" cy="48" rx="32" ry="18" fill="#4a2a8e"/>
+          <!-- Turban layers -->
+          <path d="M42 52 Q55 38 72 34 Q89 38 102 52 Q89 44 72 42 Q55 44 42 52Z" fill="#6040b0" opacity="0.6"/>
+          <path d="M44 56 Q55 42 72 38 Q89 42 100 56" fill="none" stroke="rgba(240,192,96,0.5)" stroke-width="1.5"/>
+          <path d="M46 60 Q57 48 72 44 Q87 48 98 60" fill="none" stroke="rgba(240,192,96,0.3)" stroke-width="1"/>
+          <!-- Turban center jewel -->
+          <circle cx="72" cy="46" r="7" fill="#8b0000" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="72" cy="46" r="4" fill="#cc0000"/>
+          <ellipse cx="70" cy="44" rx="1.5" ry="1" fill="rgba(255,255,255,0.6)"/>
+          <!-- Sehra strings (flower garland hanging) -->
+          <g opacity="0.8">
+            <path d="M45 62 Q38 80 40 100" fill="none" stroke="#e8a0b0" stroke-width="1.8" stroke-dasharray="3,3"/>
+            <circle cx="42" cy="75" r="3" fill="#c82848"/>
+            <circle cx="39" cy="88" r="3" fill="#ff8090"/>
+            <circle cx="40" cy="100" r="3" fill="#c82848"/>
+            <path d="M99 62 Q106 80 104 100" fill="none" stroke="#e8a0b0" stroke-width="1.8" stroke-dasharray="3,3"/>
+            <circle cx="104" cy="75" r="3" fill="#c82848"/>
+            <circle cx="106" cy="88" r="3" fill="#ff8090"/>
+            <circle cx="104" cy="100" r="3" fill="#c82848"/>
+          </g>
+          <!-- FACE -->
+          <ellipse cx="72" cy="64" rx="24" ry="26" fill="url(#skinGroom)"/>
+          <!-- Face shading -->
+          <ellipse cx="72" cy="70" rx="20" ry="22" fill="rgba(180,120,70,0.12)"/>
+          <!-- Cheek blush -->
+          <ellipse cx="58" cy="68" rx="7" ry="4" fill="rgba(220,100,80,0.2)"/>
+          <ellipse cx="86" cy="68" rx="7" ry="4" fill="rgba(220,100,80,0.2)"/>
+          <!-- Eyes -->
+          <ellipse cx="62" cy="62" rx="5" ry="5.5" fill="#1a1008"/>
+          <ellipse cx="82" cy="62" rx="5" ry="5.5" fill="#1a1008"/>
+          <ellipse cx="61" cy="61" rx="2" ry="2.5" fill="#fff"/>
+          <ellipse cx="81" cy="61" rx="2" ry="2.5" fill="#fff"/>
+          <!-- Eye shine -->
+          <circle cx="60" cy="60" r="1.2" fill="white"/>
+          <circle cx="80" cy="60" r="1.2" fill="white"/>
+          <!-- Eyebrows -->
+          <path d="M56 55 Q62 52 68 55" fill="none" stroke="#3a1a08" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M76 55 Q82 52 88 55" fill="none" stroke="#3a1a08" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Nose -->
+          <path d="M70 65 Q72 72 74 65" fill="none" stroke="rgba(140,80,40,0.5)" stroke-width="1.5"/>
+          <ellipse cx="68" cy="71" rx="3" ry="2" fill="rgba(160,90,50,0.3)"/>
+          <ellipse cx="76" cy="71" rx="3" ry="2" fill="rgba(160,90,50,0.3)"/>
+          <!-- Smile -->
+          <path d="M62 77 Q72 85 82 77" fill="none" stroke="#a05030" stroke-width="2" stroke-linecap="round"/>
+          <!-- Beard shadow -->
+          <path d="M50 72 Q52 88 72 92 Q92 88 94 72" fill="rgba(60,30,10,0.18)"/>
+          <!-- Light beard -->
+          <path d="M54 75 Q56 86 72 90 Q88 86 90 75" fill="none" stroke="rgba(60,30,10,0.3)" stroke-width="1"/>
+          <!-- Ear -->
+          <ellipse cx="48" cy="66" rx="5" ry="7" fill="url(#skinGroom)"/>
+          <ellipse cx="96" cy="66" rx="5" ry="7" fill="url(#skinGroom)"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- HEART between them -->
+    <svg id="heart-svg" width="50" height="50" viewBox="0 0 50 50" style="z-index:15;margin-bottom:80px;flex-shrink:0;">
+      <defs>
+        <radialGradient id="heartGrad" cx="40%" cy="30%">
+          <stop offset="0%" stop-color="#ff8899"/>
+          <stop offset="100%" stop-color="#cc1144"/>
+        </radialGradient>
+        <filter id="heartGlow"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="rgba(255,80,120,0.8)"/></filter>
+      </defs>
+      <path d="M25 42 Q8 30 8 18 A9 9 0 0 1 25 12 A9 9 0 0 1 42 18 Q42 30 25 42Z" fill="url(#heartGrad)" filter="url(#heartGlow)"/>
+      <ellipse cx="20" cy="17" rx="4" ry="3" fill="rgba(255,255,255,0.35)" transform="rotate(-30,20,17)"/>
+    </svg>
+
+    <!-- BRIDE SVG CHARACTER -->
+    <svg width="150" height="230" viewBox="0 0 150 230" style="z-index:12; margin-left:-18px;">
+      <defs>
+        <radialGradient id="skinBride" cx="45%" cy="38%">
+          <stop offset="0%" stop-color="#fce0c0"/>
+          <stop offset="100%" stop-color="#e0a880"/>
+        </radialGradient>
+        <radialGradient id="lehengaGrad" cx="50%" cy="20%">
+          <stop offset="0%" stop-color="#c82060"/>
+          <stop offset="60%" stop-color="#8b0040"/>
+          <stop offset="100%" stop-color="#5a001a"/>
+        </radialGradient>
+        <radialGradient id="lehengaShine" cx="30%" cy="15%">
+          <stop offset="0%" stop-color="rgba(255,160,180,0.3)"/>
+          <stop offset="100%" stop-color="transparent"/>
+        </radialGradient>
+        <linearGradient id="dupattaGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff4488"/>
+          <stop offset="100%" stop-color="#8b0040"/>
+        </linearGradient>
+        <filter id="brideShadow"><feDropShadow dx="-3" dy="6" stdDeviation="4" flood-color="rgba(0,0,0,0.5)"/></filter>
+        <filter id="glowRose"><feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="rgba(220,60,120,0.4)"/></filter>
+      </defs>
+
+      <g class="bride-body" filter="url(#brideShadow)">
+        <!-- SKIRT / LEHENGA (big, flared) -->
+        <path d="M75 130 Q30 145 15 210 Q55 220 75 218 Q95 220 135 210 Q120 145 75 130Z" fill="url(#lehengaGrad)"/>
+        <path d="M75 130 Q30 145 15 210 Q55 220 75 218 Q95 220 135 210 Q120 145 75 130Z" fill="url(#lehengaShine)"/>
+        <!-- Lehenga embroidery -->
+        <path d="M30 180 Q75 175 120 180" fill="none" stroke="rgba(240,192,96,0.4)" stroke-width="1.5"/>
+        <path d="M22 195 Q75 188 128 195" fill="none" stroke="rgba(240,192,96,0.35)" stroke-width="1.2"/>
+        <!-- Gold border at hem -->
+        <path d="M15 210 Q75 222 135 210" fill="none" stroke="var(--gold)" stroke-width="2.5" opacity="0.6"/>
+        <!-- Floral motifs on lehenga -->
+        <circle cx="45" cy="170" r="5" fill="#ff6090" opacity="0.5"/>
+        <circle cx="105" cy="165" r="5" fill="#ff6090" opacity="0.5"/>
+        <circle cx="75" cy="180" r="6" fill="#ff4070" opacity="0.4"/>
+        <circle cx="35" cy="190" r="4" fill="#ff8090" opacity="0.4"/>
+        <circle cx="115" cy="188" r="4" fill="#ff8090" opacity="0.4"/>
+
+        <!-- CHOLI / BLOUSE -->
+        <path d="M50 85 Q48 110 50 130 L100 130 Q102 110 100 85 Q88 76 75 74 Q62 76 50 85Z" fill="#8b0040" stroke="rgba(240,192,96,0.3)" stroke-width="1"/>
+        <!-- Choli shine -->
+        <ellipse cx="65" cy="95" rx="12" ry="8" fill="rgba(255,180,200,0.15)" transform="rotate(-15,65,95)"/>
+        <!-- Choli gold work -->
+        <path d="M55 90 Q75 96 95 90" fill="none" stroke="rgba(240,192,96,0.6)" stroke-width="1.5"/>
+        <circle cx="75" cy="110" r="3" fill="var(--gold)" opacity="0.8"/>
+        <circle cx="75" cy="122" r="3" fill="var(--gold)" opacity="0.8"/>
+
+        <!-- DUPATTA (veil/scarf) -->
+        <g class="bride-veil">
+          <!-- Over head and flowing -->
+          <path d="M38 40 Q20 70 10 120 Q25 125 30 115 Q35 75 55 52Z" fill="url(#dupattaGrad)" opacity="0.7"/>
+          <!-- Gold border on dupatta -->
+          <path d="M40 44 Q22 74 12 122" fill="none" stroke="var(--gold)" stroke-width="1.5" opacity="0.5"/>
+          <!-- Dupatta flower motifs -->
+          <circle cx="22" cy="80" r="4" fill="rgba(255,220,100,0.4)"/>
+          <circle cx="18" cy="100" r="3" fill="rgba(255,220,100,0.35)"/>
+        </g>
+        <!-- Dupatta over shoulder right -->
+        <path d="M112 85 Q125 100 130 135 Q115 130 108 125 Q114 105 98 90Z" fill="url(#dupattaGrad)" opacity="0.65"/>
+        <path d="M113 87 Q126 102 131 136" fill="none" stroke="var(--gold)" stroke-width="1.2" opacity="0.5"/>
+
+        <!-- ARMS -->
+        <!-- Left arm (reaching toward groom) -->
+        <path d="M50 92 Q28 110 22 138 Q26 145 32 143 Q32 122 48 106Z" fill="#8b0040"/>
+        <!-- Right arm -->
+        <path d="M100 92 Q118 108 120 132 Q116 140 110 138 Q114 118 98 104Z" fill="#8b0040"/>
+        <!-- Hands -->
+        <ellipse cx="24" cy="146" rx="9" ry="7" fill="url(#skinBride)" transform="rotate(15,24,146)"/>
+        <ellipse cx="118" cy="140" rx="9" ry="7" fill="url(#skinBride)" transform="rotate(-10,118,140)"/>
+        <!-- Mehendi on hand (red dots) -->
+        <circle cx="20" cy="143" r="1.5" fill="#8b0000" opacity="0.6"/>
+        <circle cx="24" cy="141" r="1.5" fill="#8b0000" opacity="0.6"/>
+        <circle cx="28" cy="143" r="1.5" fill="#8b0000" opacity="0.6"/>
+        <!-- Bangles -->
+        <circle cx="32" cy="138" r="5" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0.8" class="ring-sparkle"/>
+        <circle cx="32" cy="138" r="7" fill="none" stroke="rgba(220,60,100,0.6)" stroke-width="1.5"/>
+        <circle cx="115" cy="135" r="5" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0.8" class="ring-sparkle"/>
+
+        <!-- NECK -->
+        <rect x="68" y="68" width="14" height="18" rx="4" fill="url(#skinBride)"/>
+        <!-- Necklace -->
+        <path d="M56 84 Q75 96 94 84" fill="none" stroke="var(--gold)" stroke-width="2" opacity="0.85"/>
+        <circle cx="75" cy="90" r="4" fill="#8b0000" stroke="var(--gold)" stroke-width="1.2"/>
+        <circle cx="62" cy="86" r="2.5" fill="var(--gold)" opacity="0.8"/>
+        <circle cx="88" cy="86" r="2.5" fill="var(--gold)" opacity="0.8"/>
+
+        <!-- HEAD group -->
+        <g class="bride-head">
+          <!-- HAIR base -->
+          <ellipse cx="75" cy="46" rx="30" ry="30" fill="#1a0808"/>
+          <!-- Hair parting + bun -->
+          <ellipse cx="75" cy="28" rx="26" ry="18" fill="#2a0a0a"/>
+          <!-- Bun at back/top -->
+          <ellipse cx="75" cy="24" rx="14" ry="10" fill="#3a1010"/>
+          <circle cx="75" cy="20" rx="8" ry="8" fill="#2a0808"/>
+          <!-- Hair highlights -->
+          <path d="M52 35 Q60 22 75 18 Q90 22 98 35" fill="none" stroke="rgba(100,50,30,0.5)" stroke-width="2"/>
+
+          <!-- MAANG TIKKA (forehead jewelry) -->
+          <line x1="75" y1="18" x2="75" y2="36" stroke="var(--gold)" stroke-width="1.5" opacity="0.8"/>
+          <circle cx="75" cy="38" r="5" fill="#8b0000" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="75" cy="38" r="2.5" fill="#cc0000"/>
+          <!-- Side chains -->
+          <path d="M52 32 Q60 38 65 36" fill="none" stroke="rgba(240,192,96,0.6)" stroke-width="1.2"/>
+          <path d="M98 32 Q90 38 85 36" fill="none" stroke="rgba(240,192,96,0.6)" stroke-width="1.2"/>
+
+          <!-- FACE -->
+          <ellipse cx="75" cy="62" rx="23" ry="25" fill="url(#skinBride)"/>
+          <!-- Face glow -->
+          <ellipse cx="68" cy="55" rx="8" ry="10" fill="rgba(255,255,255,0.12)"/>
+          <!-- Cheek blush -->
+          <ellipse cx="60" cy="67" rx="8" ry="5" fill="rgba(220,80,100,0.25)"/>
+          <ellipse cx="90" cy="67" rx="8" ry="5" fill="rgba(220,80,100,0.25)"/>
+          <!-- Eyes (with kajal / kohl) -->
+          <ellipse cx="64" cy="60" rx="6" ry="5.5" fill="#1a0808"/>
+          <ellipse cx="86" cy="60" rx="6" ry="5.5" fill="#1a0808"/>
+          <!-- Eye whites -->
+          <ellipse cx="63" cy="59" rx="2.5" ry="2" fill="#fff"/>
+          <ellipse cx="85" cy="59" rx="2.5" ry="2" fill="#fff"/>
+          <!-- Pupil shine -->
+          <circle cx="62" cy="58" r="1.2" fill="white"/>
+          <circle cx="84" cy="58" r="1.2" fill="white"/>
+          <!-- Eyeliner flick -->
+          <path d="M56 58 Q64 54 72 58" fill="none" stroke="#1a0808" stroke-width="2" stroke-linecap="round"/>
+          <path d="M78 58 Q86 54 94 58" fill="none" stroke="#1a0808" stroke-width="2" stroke-linecap="round"/>
+          <path d="M70 56 L73 53" stroke="#1a0808" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M80 56 L77 53" stroke="#1a0808" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Eyebrows (arched) -->
+          <path d="M57 52 Q64 48 71 52" fill="none" stroke="#2a0808" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M79 52 Q86 48 93 52" fill="none" stroke="#2a0808" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Nose (delicate) -->
+          <path d="M73 63 Q75 69 77 63" fill="none" stroke="rgba(160,80,60,0.4)" stroke-width="1.2"/>
+          <circle cx="72" cy="68" r="2" fill="rgba(180,90,70,0.25)"/>
+          <circle cx="78" cy="68" r="2" fill="rgba(180,90,70,0.25)"/>
+          <!-- Nose ring (Nath) -->
+          <circle cx="78" cy="68" r="3.5" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="80.5" cy="66.5" r="1" fill="var(--gold)"/>
+          <!-- Lips (red) -->
+          <path d="M65 76 Q75 82 85 76" fill="#cc1133"/>
+          <path d="M65 76 Q75 74 85 76" fill="#e83a55"/>
+          <path d="M65 76 Q75 82 85 76" fill="none" stroke="rgba(150,0,30,0.6)" stroke-width="1"/>
+          <!-- Lip shine -->
+          <ellipse cx="72" cy="75.5" rx="4" ry="1.5" fill="rgba(255,180,180,0.35)"/>
+          <!-- Ear with jhumka -->
+          <ellipse cx="52" cy="64" rx="5" ry="7" fill="url(#skinBride)"/>
+          <ellipse cx="98" cy="64" rx="5" ry="7" fill="url(#skinBride)"/>
+          <!-- Jhumka earrings -->
+          <circle cx="52" cy="71" r="5" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="52" cy="74" r="4" fill="#8b0000" stroke="var(--gold)" stroke-width="1"/>
+          <path d="M50 78 L52 84 M52 78 L52 84 M54 78 L52 84" stroke="var(--gold)" stroke-width="1" opacity="0.8"/>
+          <circle cx="98" cy="71" r="5" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+          <circle cx="98" cy="74" r="4" fill="#8b0000" stroke="var(--gold)" stroke-width="1"/>
+          <path d="M96 78 L98 84 M98 78 L98 84 M100 78 L98 84" stroke="var(--gold)" stroke-width="1" opacity="0.8"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- INVITATION CARD -->
+  <div id="inviteCard">
+    <!-- Corner ornaments -->
+    <svg class="co co-tl" viewBox="0 0 48 48"><path d="M0 0L48 0L48 5L5 5L5 48L0 48Z" fill="var(--deep-gold)"/><path d="M8 8L22 8L22 10L10 10L10 22L8 22Z" fill="var(--deep-gold)" opacity=".4"/><circle cx="16" cy="16" r="3" fill="none" stroke="var(--deep-gold)" stroke-width="1" opacity=".5"/></svg>
+    <svg class="co co-tr" viewBox="0 0 48 48"><path d="M0 0L48 0L48 48L43 48L43 5L0 5Z" fill="var(--deep-gold)"/><path d="M26 8L40 8L40 22L38 22L38 10L26 10Z" fill="var(--deep-gold)" opacity=".4"/><circle cx="32" cy="16" r="3" fill="none" stroke="var(--deep-gold)" stroke-width="1" opacity=".5"/></svg>
+    <svg class="co co-bl" viewBox="0 0 48 48"><path d="M0 48L48 48L48 43L5 43L5 0L0 0Z" fill="var(--deep-gold)"/></svg>
+    <svg class="co co-br" viewBox="0 0 48 48"><path d="M48 48L0 48L0 43L43 43L43 0L48 0Z" fill="var(--deep-gold)"/></svg>
+
+    <!-- SLIDE 0: Opening -->
+    <div class="slide-content active" id="sc0">
+      <div class="arabic">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <div class="subtitle" style="margin-top:4px">In the name of Allah, the most gracious</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="subtitle">Dawat · E · Nikah</div>
+      <div class="names">Shaik Hussain Peer</div>
+      <span class="amp">&amp;</span>
+      <div class="names">Shaik Rahimunnisa</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="info">Mrs. &amp; Mr. <strong style="color:#333">Shaik Ali Basha</strong><br>2nd Cross, SR Nagar, Hosapete – 583201</div>
+      <div class="info" style="font-style:italic;color:#777;margin-top:6px">joyfully invite you &amp; your family<br>to celebrate this blessed union</div>
+    </div>
+
+    <!-- SLIDE 1: The Couple -->
+    <div class="slide-content" id="sc1">
+      <div class="subtitle">The Blessed Couple</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="names" style="font-size:2em">Shaik Hussain Peer</div>
+      <div class="info">B.M.M. (Advertising) · Media Executive<br>Span Media Communications Ltd, Mumbai<br><em>Grand S/o. Late Shaik Peeran Sab</em></div>
+      <div class="divider" style="margin:10px 0"><div class="dl"></div><div style="font-family:'Great Vibes';font-size:1.6em;color:var(--deep-gold);line-height:1">Weds</div><div class="dl"></div></div>
+      <div class="names" style="font-size:2em">Shaik Rahimunnisa</div>
+      <div class="info">(B.A.) HR at JSW Steel, Vijayanagar Works<br>D/o Mrs. &amp; Mr. Shaik N. Mahommed<br><em>House No. 43, Siruguppa Road, Basanakunta, Ballari</em></div>
+      <div class="divider" style="margin-top:12px"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="verse">"And among His signs is that He created for you mates from among yourselves, that you may dwell in tranquility" — Quran 30:21</div>
+    </div>
+
+    <!-- SLIDE 2: Shukrana -->
+    <div class="slide-content" id="sc2">
+      <div class="arabic" style="font-size:1.1em">شُكْرَانَة</div>
+      <div class="subtitle">Inshaallah · Shukrana Ceremony</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div style="font-family:'Great Vibes';font-size:2.4em;color:#8b0000;margin-bottom:8px">Shukrana</div>
+      <div class="badge"><strong>Day &amp; Date</strong>Sunday, 10th May 2026</div>
+      <div class="badge"><strong>Time</strong>9:00 AM</div>
+      <div class="badge"><strong>Venue</strong>KEB Function Hall, Moti Circle<br>Behind Buda Office, Cowl Bazar<br>Dist Ballari, Karnataka</div>
+      <div class="divider" style="margin-top:12px"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="verse">"May Allah bless you and shower His blessings upon you and unite you both in Goodness… Ameen"</div>
+    </div>
+
+    <!-- SLIDE 3: Nikah -->
+    <div class="slide-content" id="sc3">
+      <div class="arabic">نِكَاح مُبَارَك</div>
+      <div class="subtitle">Dawat · E · Nikah Ceremony</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div style="font-family:'Great Vibes';font-size:2.4em;color:#8b0000;margin-bottom:8px">Nikah</div>
+      <div class="badge"><strong>Day &amp; Date</strong>Sunday, 10th May 2026</div>
+      <div class="badge"><strong>Time</strong>12:30 PM</div>
+      <div class="badge"><strong>Venue</strong>KEB Function Hall, Moti Circle<br>Behind Buda Office, Cowl Bazar<br>Dist Ballari, Karnataka</div>
+      <div class="divider" style="margin-top:10px"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="verse">"And He created between you love and mercy. Indeed in that are signs for a people who give thought." — Quran 30:21</div>
+    </div>
+
+    <!-- SLIDE 4: Valima -->
+    <div class="slide-content" id="sc4">
+      <div class="arabic">وَلِيمَة مُبَارَكَة</div>
+      <div class="subtitle">Dawat · E · Valima Ceremony</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div style="font-family:'Great Vibes';font-size:2.4em;color:#8b0000;margin-bottom:8px">Valima</div>
+      <div class="badge"><strong>Day &amp; Date</strong>Monday, 11th May 2026</div>
+      <div class="badge"><strong>Time</strong>Evening 7:30 PM</div>
+      <div class="badge"><strong>Venue</strong>VN Royal Garden Function Hall<br>Behind Meera Talkies, Hospet<br>Vijayanagar Dist, Karnataka – 583201</div>
+      <div class="divider" style="margin-top:10px"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="info" style="font-size:.78em">Hosted by <strong style="color:#333">Mrs. &amp; Mr. Shaik Ali Basha</strong><br>2nd Cross, SR Nagar, Hosapete – 583201</div>
+    </div>
+
+    <!-- SLIDE 5: All Events -->
+    <div class="slide-content" id="sc5">
+      <div class="arabic" style="font-size:1em">أَهْلاً وَسَهْلاً</div>
+      <div class="subtitle">Ahlan Wa Sahlan · Welcome</div>
+      <div class="divider"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div style="font-family:'Cinzel',serif;font-size:.9em;color:#8b0000;margin-bottom:8px;letter-spacing:2px">ALL EVENTS</div>
+      <div class="two-col">
+        <div class="mini"><div class="mini-title">✦ Shukrana</div>Sun, 10 May 2026<br>9:00 AM<br>KEB Function Hall<br>Cowl Bazar, Ballari</div>
+        <div class="mini"><div class="mini-title">✦ Nikah</div>Sun, 10 May 2026<br>12:30 PM<br>KEB Function Hall<br>Cowl Bazar, Ballari</div>
+        <div class="mini" style="grid-column:1/-1"><div class="mini-title">✦ Dawat-E-Valima</div>Mon, 11 May 2026 · 7:30 PM<br>VN Royal Garden, Behind Meera Talkies, Hospet, KA – 583201</div>
+      </div>
+      <div class="divider" style="margin-top:10px"><div class="dl"></div><div class="dd"></div><div class="dl"></div></div>
+      <div class="welcome">Your gracious presence would be our greatest blessing.<br><strong style="color:#8b0000">— With Best Compliments —</strong><br>Shaik Brothers, Relatives &amp; Friends</div>
+      <div style="font-family:'Great Vibes';font-size:1.5em;color:var(--deep-gold);margin-top:8px">Jazakallah Khayran</div>
+    </div>
+  </div>
+
+  <!-- NAV BUTTONS -->
+  <button class="navbtn" id="prevBtn">&#8249;</button>
+  <button class="navbtn" id="nextBtn">&#8250;</button>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="slideLabel">DAWAT · E · NIKAH</div>
+    <div id="progBar"><div id="progFill"></div></div>
+    <div id="dots"></div>
+  </div>
+
+  <!-- Transition overlay -->
+  <div id="trans"></div>
+</div>
+
+<script>
+/* ── STAR CANVAS ── */
+const sc = document.getElementById('starCanvas');
+const sctx = sc.getContext('2d');
+sc.width = window.innerWidth; sc.height = window.innerHeight;
+window.addEventListener('resize', ()=>{ sc.width=window.innerWidth; sc.height=window.innerHeight; });
+
+const stars = Array.from({length:200}, ()=>({
+  x: Math.random()*window.innerWidth, y: Math.random()*window.innerHeight*0.75,
+  r: Math.random()*1.8+.3, alpha: Math.random()*.7+.1,
+  speed: Math.random()*.3+.05, twinkleSpeed: Math.random()*2+1, phase: Math.random()*Math.PI*2
+}));
+
+// Shooting stars
+const shootingStars = [];
+function spawnShootingStar() {
+  if(Math.random()<0.003) {
+    shootingStars.push({ x: Math.random()*window.innerWidth*.7, y: Math.random()*window.innerHeight*.3, len:120+Math.random()*80, alpha:1, speed:8+Math.random()*5 });
+  }
+}
+
+let st=0;
+function animStars(){
+  sctx.clearRect(0,0,sc.width,sc.height);
+  st += 0.02;
+  stars.forEach(s=>{
+    const twinkle = 0.5 + 0.5*Math.sin(st*s.twinkleSpeed + s.phase);
+    sctx.beginPath();
+    sctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+    sctx.fillStyle = `rgba(255,240,200,${s.alpha*twinkle})`;
+    sctx.fill();
+  });
+  // Shooting stars
+  spawnShootingStar();
+  shootingStars.forEach((ss,i)=>{
+    const grad = sctx.createLinearGradient(ss.x, ss.y, ss.x+ss.len, ss.y+ss.len*.5);
+    grad.addColorStop(0, `rgba(255,255,220,${ss.alpha})`);
+    grad.addColorStop(1, 'transparent');
+    sctx.beginPath(); sctx.strokeStyle = grad; sctx.lineWidth = 1.5;
+    sctx.moveTo(ss.x, ss.y); sctx.lineTo(ss.x+ss.len, ss.y+ss.len*.5);
+    sctx.stroke();
+    ss.x += ss.speed; ss.y += ss.speed*.4; ss.alpha -= 0.025;
+    if(ss.alpha<=0) shootingStars.splice(i,1);
+  });
+  requestAnimationFrame(animStars);
+}
+animStars();
+
+/* ── FAIRY LIGHTS ── */
+const bulbsGroup = document.getElementById('bulbs');
+const bulbPositions = [];
+for(let i=0;i<16;i++){
+  const x = 20 + i*50;
+  const y = 20 + 15*Math.sin(i/15*Math.PI);
+  bulbPositions.push({x,y});
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.innerHTML = `<line x1="${x}" x2="${x}" y1="${y}" y2="${y+10}" stroke="rgba(200,160,60,0.4)" stroke-width="1"/>
+  <ellipse cx="${x}" cy="${y+14}" rx="5" ry="6" fill="rgba(255,240,140,0.7)"/>
+  <ellipse cx="${x}" cy="${y+14}" rx="8" ry="8" fill="rgba(255,220,80,0.15)"/>`;
+  bulbsGroup.appendChild(g);
+}
+// Animate bulbs twinkling
+setInterval(()=>{
+  bulbsGroup.querySelectorAll('ellipse').forEach(el=>{
+    if(Math.random()<0.15) {
+      const cur = parseFloat(el.getAttribute('fill')?.match(/[\d.]+(?=\))/)?.[0]||'0.7');
+      const colors = ['rgba(255,240,140,', 'rgba(255,180,80,', 'rgba(255,220,180,'];
+      const rc = colors[Math.floor(Math.random()*colors.length)];
+      el.setAttribute('fill', rc+(0.4+Math.random()*0.6)+')');
+    }
+  });
+}, 400);
+
+/* ── FLOATING PETALS ── */
+const stage = document.getElementById('stage');
+const petalSymbols = ['🌸','✿','❀','⚘','🌺'];
+for(let i=0;i<18;i++){
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    animation-duration:${7+Math.random()*10}s;
+    animation-delay:${Math.random()*8}s;
+    font-size:${8+Math.random()*10}px;
+    color:rgba(${220+Math.floor(Math.random()*35)},${100+Math.floor(Math.random()*80)},${120+Math.floor(Math.random()*80)},${0.5+Math.random()*0.4});
+  `;
+  p.textContent = petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+  stage.appendChild(p);
+}
+
+/* ── SLIDE SYSTEM ── */
+const TOTAL = 6, DURATION = 6000;
+const slideLabels = ['Bismillah · Opening','The Blessed Couple','Shukrana Ceremony','Nikah Ceremony','Dawat-E-Valima','All Events · Welcome'];
+let cur = 0, timer;
+const slides = Array.from({length:TOTAL}, (_,i)=>document.getElementById('sc'+i));
+const progFill = document.getElementById('progFill');
+const slideLabel = document.getElementById('slideLabel');
+const trans = document.getElementById('trans');
+const dotsContainer = document.getElementById('dots');
+
+for(let i=0;i<TOTAL;i++){
+  const d = document.createElement('div');
+  d.className = 'dot'+(i===0?' on':'');
+  d.onclick = ()=>goTo(i);
+  dotsContainer.appendChild(d);
+}
+
+function updateDots(){ document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur)); }
+
+function goTo(n){
+  if(n===cur) return;
+  trans.classList.add('show');
+  setTimeout(()=>{
+    slides[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    slideLabel.textContent = slideLabels[cur].toUpperCase();
+    updateDots(); resetBar();
+    trans.classList.remove('show');
+  }, 300);
+}
+
+function next(){ goTo((cur+1)%TOTAL); }
+function prev(){ goTo((cur-1+TOTAL)%TOTAL); }
+document.getElementById('nextBtn').onclick = next;
+document.getElementById('prevBtn').onclick = prev;
+
+function resetBar(){
+  clearTimeout(timer);
+  progFill.style.transition='none'; progFill.style.width='0%';
+  setTimeout(()=>{ progFill.style.transition=`width ${DURATION}ms linear`; progFill.style.width='100%'; },30);
+  timer = setTimeout(next, DURATION);
+}
+resetBar();
+
+/* ── 3D CARD TILT ── */
+document.addEventListener('mousemove', e=>{
+  const card = document.getElementById('inviteCard');
+  const rc = card.getBoundingClientRect();
+  const dx = (e.clientX-(rc.left+rc.width/2))/rc.width * 12;
+  const dy = (e.clientY-(rc.top+rc.height/2))/rc.height * 10;
+  card.style.transform = `perspective(1000px) rotateY(${dx}deg) rotateX(${-dy}deg) translateY(${Math.sin(Date.now()/2000)*6}px)`;
+  card.style.boxShadow = `
+    ${-dx*.8}px ${dy*.5}px 0 2px var(--deep-gold),
+    ${-dx*.8}px ${dy*.5}px 0 6px rgba(240,192,96,0.2),
+    ${-dx*.8}px ${dy*.5}px 0 8px var(--deep-gold),
+    ${-dx*2}px ${dy*1.5}px 80px rgba(0,0,0,0.75),
+    0 0 60px rgba(240,192,96,0.12)
+  `;
+});
+document.addEventListener('mouseleave', ()=>{
+  document.getElementById('inviteCard').style.transform='';
+  document.getElementById('inviteCard').style.boxShadow='';
+});
+
+/* ── SWIPE ── */
+let tx=0;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+document.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>40)d>0?next():prev();},{passive:true});
+
+/* ── FLOATING CARD ANIMATION ── */
+let floatT = 0;
+function floatCard(){
+  floatT += 0.012;
+  const card = document.getElementById('inviteCard');
+  if(!card.style.transform || card.style.transform.includes('translateY')) {
+    card.style.transform = `translateY(${Math.sin(floatT)*7}px)`;
+  }
+  requestAnimationFrame(floatCard);
+}
+floatCard();
+</script>
+</body>
+</html>
